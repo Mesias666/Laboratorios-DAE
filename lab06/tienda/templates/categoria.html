@@ -1,0 +1,39 @@
+{% extends "layout.html" %}
+{% block content %}
+<div class="my-4">
+  {% if categoria.imagen %}
+    <img class="img-fluid rounded mb-3" src="{{ categoria.imagen.url }}" alt="{{ categoria.nombre }}" style="max-height: 250px;">
+  {% endif %}
+  <h2>{{ categoria.nombre }}</h2>
+  <p class="text-muted">{{ product_list|length }} producto{{ product_list|length|pluralize }}</p>
+</div>
+
+<div class="row">
+  {% for prod in product_list %}
+  <div class="col-lg-4 col-md-6 mb-4">
+    <div class="card h-100">
+      <a href="{% url 'tienda:producto' prod.id %}">
+        {% if prod.imagen %}
+          <img class="card-img-top" src="{{ prod.imagen.url }}" alt="{{ prod.nombre }}">
+        {% else %}
+          <img class="card-img-top" src="https://placehold.co/700x400" alt="{{ prod.nombre }}">
+        {% endif %}
+      </a>
+      <div class="card-body">
+        <h4 class="card-title">
+          <a href="{% url 'tienda:producto' prod.id %}">{{ prod.nombre }}</a>
+        </h4>
+        <h5>S/ {{ prod.precio|floatformat:2 }}</h5>
+        {% if prod.stock > 0 %}
+          <p class="card-text text-success">Stock: {{ prod.stock }}</p>
+        {% else %}
+          <p class="card-text text-danger">Agotado</p>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+  {% empty %}
+  <p class="col-12">No hay productos en esta categoría.</p>
+  {% endfor %}
+</div>
+{% endblock %}
